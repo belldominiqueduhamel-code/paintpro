@@ -1,0 +1,85 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PaintPro{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'shop/logo-mark.svg' %}">
+  <link rel="stylesheet" href="{% static 'shop/vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'shop/shop.css' %}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-lg navbar-dark site-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="{% url 'home' %}">
+        <img src="{% static 'shop/logo-mark.svg' %}" width="38" height="38" alt="">
+        <span>Paint<span class="accent">Pro</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+              aria-controls="menu" aria-expanded="false" aria-label="Menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="{% url 'category' 'interior' %}">Interior paint</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'category' 'exterior' %}">Exterior paint</a></li>
+          <li class="nav-item"><a class="nav-link bf-link" href="{% url 'black_friday' %}">Black Friday</a></li>
+        </ul>
+        <form class="d-flex me-lg-3 mb-3 mb-lg-0" action="{% url 'search' %}" method="get" role="search">
+          <input class="form-control me-2" type="search" name="q" placeholder="Search a product" value="{{ query|default:'' }}">
+          <button class="btn btn-accent" type="submit">Search</button>
+        </form>
+        <ul class="navbar-nav align-items-lg-center">
+          {% if user.is_authenticated %}
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Hi, {{ user.get_username }}</a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                {% if user.is_staff %}<li><a class="dropdown-item" href="/admin/">Admin</a></li>{% endif %}
+                <li><a class="dropdown-item" href="{% url 'my_orders' %}">My orders</a></li>
+                <li><form method="post" action="{% url 'logout' %}">{% csrf_token %}
+                  <button type="submit" class="dropdown-item">Log out</button></form></li>
+              </ul>
+            </li>
+          {% else %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Log in</a></li>
+            <li class="nav-item ms-lg-2"><a class="btn btn-outline-accent btn-sm" href="{% url 'register' %}">Create account</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1 {% block mainclass %}{% endblock %}">
+    <div class="container py-4">
+      {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">{{ message }}</div>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="site-footer py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <span class="d-flex align-items-center gap-2 text-white fw-bold">
+        <img src="{% static 'shop/logo-mark.svg' %}" width="30" height="30" alt=""><span>Paint<span class="accent">Pro</span></span>
+      </span>
+      <small>Orders are confirmed with you on WhatsApp.</small>
+    </div>
+  </footer>
+
+  <script src="{% static 'shop/vendor/bootstrap.bundle.min.js' %}"></script>
+  <script>
+    document.querySelectorAll(".countdown").forEach(function (el) {
+      var end = new Date(el.dataset.end).getTime();
+      function tick() {
+        var left = Math.floor((end - Date.now()) / 1000);
+        if (left <= 0) { el.textContent = "Ended"; return; }
+        var d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600),
+            m = Math.floor(left % 3600 / 60), s = left % 60;
+        el.textContent = "Ends in " + (d ? d + "d " : "") + h + "h " + m + "m " + s + "s";
+      }
+      tick(); setInterval(tick, 1000);
+    });
+  </script>
+</body>
+</html>

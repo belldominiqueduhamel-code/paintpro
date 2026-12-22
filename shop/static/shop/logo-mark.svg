@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PaintPro">
+  <rect width="64" height="64" rx="15" fill="#0d0d0d"/>
+  <path d="M32 9C32 9 16 27 16 38a16 16 0 0 0 32 0C48 27 32 9 32 9Z" fill="#ff6a13"/>
+  <path d="M23.5 38.5a8.5 8.5 0 0 0 6 8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>
+  <path d="M10 55.5c9-3.2 17-3.2 22 0s13 3.2 22 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+</svg>

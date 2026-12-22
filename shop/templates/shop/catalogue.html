@@ -1,0 +1,19 @@
+{% extends "shop/base.html" %}
+
+{% block title %}{{ title }} | PaintPro{% endblock %}
+
+{% block content %}
+  <nav aria-label="breadcrumb"><ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+    <li class="breadcrumb-item active">{{ title }}</li>
+  </ol></nav>
+  <h1 class="fw-bold">{{ title }}</h1>
+  {% if subtitle %}<p class="text-secondary">{{ subtitle }}</p>{% endif %}
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-lg-4 mt-1">
+    {% for product in products %}
+      <div class="col">{% include "shop/_card.html" %}</div>
+    {% empty %}
+      <p class="text-secondary">No product found.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

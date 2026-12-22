@@ -1,0 +1,18 @@
+<a class="card product-card h-100 text-decoration-none" href="{% url 'product' product.pk %}">
+  <div class="position-relative">
+    {% with first=product.images.all.0 %}
+      {% if first %}
+        <img src="{{ first.image.url }}" class="card-img-top" alt="{{ product.name }}">
+      {% else %}
+        <div class="noimage">No image</div>
+      {% endif %}
+    {% endwith %}
+    {% if product.discount_percent %}<span class="badge badge-sale">-{{ product.discount_percent }}%</span>{% endif %}
+  </div>
+  <div class="card-body">
+    {% if product.category %}<p class="small text-uppercase text-secondary mb-1">{{ product.category.name }}</p>{% endif %}
+    <h3 class="h6 fw-bold mb-2">{{ product.name }}</h3>
+    {% include "shop/price.html" %}
+    {% if product.stock == 0 %}<span class="badge text-bg-danger">Out of stock</span>{% endif %}
+  </div>
+</a>

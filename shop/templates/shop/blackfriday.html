@@ -1,0 +1,23 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Black Friday | PaintPro{% endblock %}
+{% block mainclass %}bf-page{% endblock %}
+
+{% block content %}
+  <section class="bf-hero text-center">
+    <p class="bf-tag">Vente flash</p>
+    <h1>Black <span>Friday</span></h1>
+    {% if sale %}<p class="countdown" data-end="{{ sale.ends_at|date:'c' }}"></p>{% endif %}
+  </section>
+
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-lg-4">
+    {% for item in items %}
+      {% with product=item.product %}
+        <div class="col">{% include "shop/_card.html" %}</div>
+      {% endwith %}
+    {% empty %}
+      <p class="text-secondary">There is no item on the Black Friday list right now.</p>
+    {% endfor %}
+  </div>
+  <p class="mt-4"><a class="link-accent text-decoration-none" href="{% url 'home' %}">&larr; Back to the shop</a></p>
+{% endblock %}

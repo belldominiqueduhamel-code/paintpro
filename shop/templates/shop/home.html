@@ -1,0 +1,63 @@
+{% extends "shop/base.html" %}
+
+{% block content %}
+  <section class="py-3 py-lg-4">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6 text-center text-lg-start">
+        <p class="eyebrow mb-2">Paint shop</p>
+        <h1 class="display-4 fw-bold">Colour your space,<br><span class="accent">inside and out.</span></h1>
+        <p class="lead text-secondary">Paint for your walls, ceilings and facades. Pick a product and order in a few clicks on WhatsApp.</p>
+        <a href="#products" class="btn btn-accent btn-lg">Shop now</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-3">
+          {% for cat in categories %}
+            <div class="col-sm-6">
+              <a class="category-tile" href="{% url 'category' cat.slug %}">
+                <span class="tile-name">{{ cat.name }}</span>
+                <span class="tile-text">{{ cat.description }}</span>
+                <span class="tile-go">Shop {{ cat.slug }} &rarr;</span>
+              </a>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bf-banner my-4">
+    <p class="bf-tag">Vente flash</p>
+    <h2>Black <span>Friday</span></h2>
+    {% if sale %}
+      <p class="bf-sub">{{ sale_count }} deal{{ sale_count|pluralize }} at special prices</p>
+      <p class="countdown" data-end="{{ sale.ends_at|date:'c' }}"></p>
+    {% else %}
+      <p class="bf-sub">The next deals are coming soon</p>
+    {% endif %}
+    <a class="bf-button" href="{% url 'black_friday' %}">See the Black Friday deals</a>
+  </section>
+
+  <div id="products"></div>
+  {% for cat, items in sections %}
+    <div class="d-flex justify-content-between align-items-end mt-5 mb-3">
+      <h2 class="h3 fw-bold mb-0">{{ cat.name }}</h2>
+      <a class="link-accent text-decoration-none" href="{% url 'category' cat.slug %}">See all &rarr;</a>
+    </div>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-lg-4">
+      {% for product in items %}
+        <div class="col">{% include "shop/_card.html" %}</div>
+      {% empty %}
+        <p class="text-secondary">Products coming soon.</p>
+      {% endfor %}
+    </div>
+  {% endfor %}
+
+  {% if uncategorised %}
+    <h2 class="h3 fw-bold mt-5 mb-3">More products</h2>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-lg-4">
+      {% for product in uncategorised %}
+        <div class="col">{% include "shop/_card.html" %}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}

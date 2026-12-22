@@ -1,0 +1,23 @@
+{% extends "shop/base.html" %}
+
+{% block title %}My orders | PaintPro{% endblock %}
+
+{% block content %}
+  <h1 class="fw-bold mb-4">My orders</h1>
+  {% if orders %}
+    <div class="table-responsive"><table class="table align-middle">
+      <thead><tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+      {% for order in orders %}
+        <tr>
+          <td>#{{ order.pk }}</td>
+          <td>{{ order.created_at|date:"d M Y H:i" }}</td>
+          <td>{% for item in order.items.all %}{{ item }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</td>
+          <td>{{ order.total|floatformat:"0g" }} FCFA</td>
+          <td><span class="badge text-bg-{% if order.status == 'pending' %}warning{% elif order.status == 'cancelled' %}secondary{% else %}success{% endif %}">{{ order.get_status_display }}</span></td>
+        </tr>
+      {% endfor %}
+    </table></div>
+  {% else %}
+    <p class="text-secondary">You have no order yet.</p>
+  {% endif %}
+{% endblock %}

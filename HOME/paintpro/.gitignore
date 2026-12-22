@@ -1,0 +1,21 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets and local settings: never commit these
+.env
+*.env
+local_settings.py
+
+# Uploaded product photos and local databases
+media/
+db.sqlite3
+*.sqlite3
+
+# Editors and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
